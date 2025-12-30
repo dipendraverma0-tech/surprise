@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>For My Love ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<style>
+body{
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#ff758c,#ff7eb3);
+  color:#fff;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  text-align:center;
+}
+.slide{
+  display:none;
+  background: rgba(0,0,0,0.25);
+  padding:30px;
+  border-radius:20px;
+  width:90%;
+  max-width:420px;
+}
+.slide.active{ display:block; }
+
+h1{ margin-bottom:10px; }
+p{ line-height:1.6; }
+
+button{
+  padding:14px 28px;
+  border:none;
+  border-radius:30px;
+  font-size:1.05em;
+  background:#ff4d6d;
+  color:#fff;
+  cursor:pointer;
+}
+
+/* templates */
+.templates{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin-top:20px;
+}
+.temp{
+  padding:35px 10px;
+  background: rgba(255,255,255,0.25);
+  border-radius:15px;
+  cursor:pointer;
+}
+
+/* gift */
+.gift{
+  font-size:70px;
+  cursor:pointer;
+}
+
+/* photos */
+.photos{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.photos img{
+  width:100%;
+  border-radius:12px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SLIDE 1 : HOLD PRESS -->
+<div class="slide active" id="s1">
+  <h1>Hold to Continue ❤️</h1>
+  <p>Press & hold for 2 seconds</p>
+  <button id="holdBtn">Hold Me</button>
+</div>
+
+<!-- SLIDE 2 : REMOVE TEMPLATES -->
+<div class="slide" id="s2">
+  <h1>Remove These 💝</h1>
+  <p>Clear all to unlock surprise</p>
+  <div class="templates">
+    <div class="temp" onclick="removeTemplate(this)">Template</div>
+    <div class="temp" onclick="removeTemplate(this)">Template</div>
+    <div class="temp" onclick="removeTemplate(this)">Template</div>
+    <div class="temp" onclick="removeTemplate(this)">Template</div>
+  </div>
+</div>
+
+<!-- SLIDE 3 : GIFT -->
+<div class="slide" id="s3">
+  <h1>A Gift For You 🎁</h1>
+  <div class="gift" onclick="goTo(4)">🎁</div>
+  <p>Tap the gift</p>
+</div>
+
+<!-- SLIDE 4 : YEAR OF MOMENTS -->
+<div class="slide" id="s4">
+  <h1>Year of Our Moments 💕</h1>
+  <div class="photos">
+    <!-- apni photos yahan lagana -->
+    <img src="https://picsum.photos/300?1">
+    <img src="https://picsum.photos/300?2">
+    <img src="https://picsum.photos/300?3">
+    <img src="https://picsum.photos/300?4">
+  </div>
+  <br>
+  <button onclick="goTo(5)">Next ❤️</button>
+</div>
+
+<!-- SLIDE 5 : FINAL MESSAGE -->
+<div class="slide" id="s5">
+  <h1>My Message For You ❤️</h1>
+  <p>
+    From random talks to deep silences,<br>
+    every moment with you became special.<br><br>
+    You are my comfort, my smile,<br>
+    my favorite feeling every single day.<br><br>
+    I don’t promise perfection,<br>
+    but I promise honesty, loyalty,<br>
+    and a heart that chooses you… always. 💖
+  </p>
+</div>
+
+<script>
+/* HOLD PRESS */
+let timer;
+const holdBtn = document.getElementById("holdBtn");
+
+holdBtn.addEventListener("mousedown", startHold);
+holdBtn.addEventListener("touchstart", startHold);
+holdBtn.addEventListener("mouseup", cancelHold);
+holdBtn.addEventListener("touchend", cancelHold);
+
+function startHold(){
+  timer = setTimeout(()=>goTo(2),2000);
+}
+function cancelHold(){
+  clearTimeout(timer);
+}
+
+/* SLIDE CONTROL */
+function goTo(n){
+  document.querySelectorAll(".slide").forEach(s=>s.classList.remove("active"));
+  document.getElementById("s"+n).classList.add("active");
+}
+
+/* REMOVE TEMPLATES */
+function removeTemplate(el){
+  el.remove();
+  if(document.querySelectorAll(".temp").length ===
